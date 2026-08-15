@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Board Game Hub</title>
+    <style>
+        :root {
+            --bg-dark: #121214;
+            --card-bg: #1a1a1e;
+            --accent-neon: #ff4757;
+            --accent-blue: #2ed573;
+            --text-main: #ffffff;
+            --text-muted: #a4b0be;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: var(--accent-neon);
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.3);
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar, .filter-select {
+            background-color: var(--card-bg);
+            border: 2px solid #2f3542;
+            color: var(--text-main);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-bar:focus, .filter-select:focus {
+            border-color: var(--accent-neon);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2f3542;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.15);
+            border-color: var(--accent-neon);
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+
+        .game-tag {
+            display: inline-block;
+            background-color: rgba(255, 71, 87, 0.1);
+            color: var(--accent-neon);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #2f3542;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .meta-item span {
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎲 Board Game Vault</h1>
+        <p>Your digital inventory for tracking tabletop absolute bangers</p>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="search" class="search-bar" placeholder="Search games..." onkeyup="filterGames()">
+        <select id="genreFilter" class="filter-select" onchange="filterGames()">
+            <option value="all">All Genres</option>
+            <option value="Strategy">Strategy</option>
+            <option value="Party">Party</option>
+            <option value="Social Deduction">Social Deduction</option>
+        </select>
+    </div>
+
+    <div class="games-grid" id="gamesGrid">
+        <div class="game-card" data-genre="Strategy">
+            <div class="game-info">
+                <span class="game-tag">Strategy</span>
+                <h3 class="game-title">Catan</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Trade, build, and settle the island. Watch out for the robber.</p>
+                <div class="game-meta">
+                    <div class="meta-item">Players: <span>3-4</span></div>
+                    <div class="meta-item">Time: <span>60m</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-card" data-genre="Party">
+            <div class="game-info">
+                <span class="game-tag">Party</span>
+                <h3 class="game-title">Codenames</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Give one-word clues to help your team find their secret agents.</p>
+                <div class="game-meta">
+                    <div class="meta-item">Players: <span>2-8+</span></div>
+                    <div class="meta-item">Time: <span>15m</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-card" data-genre="Social Deduction">
+            <div class="game-info">
+                <span class="game-tag">Social Deduction</span>
+                <h3 class="game-title">Secret Hitler</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Lie, manipulate, and find the fascists before they take over.</p>
+                <div class="game-meta">
+                    <div class="meta-item">Players: <span>5-10</span></div>
+                    <div class="meta-item">Time: <span>45m</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterGames() {
+            const searchInput = document.getElementById('search').value.toLowerCase();
+            const genreSelect = document.getElementById('genreFilter').value;
+            const cards = document.querySelectorAll('.game-card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('.game-title').innerText.toLowerCase();
+                const genre = card.getAttribute('data-genre');
+                
+                const matchesSearch = title.includes(searchInput);
+                const matchesGenre = (genreSelect === 'all' || genre === genreSelect);
+
+                if (matchesSearch && matchesGenre) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -3,48 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CritiqueGlobal™ | Enterprise Franchise Assessment Network</title>
+    <title>Raz Global | International Analytics Architecture</title>
     <style>
         :root {
-            --bg-main: #0a0a0c;
-            --bg-surface: #121216;
-            --bg-card: #181820;
-            --color-overrated: #ff334b;
-            --color-gold: #f1c40f;
-            --color-cyan: #00d2d3;
+            --raz-main: #060608;
+            --raz-panel: #111115;
+            --raz-card: #16161f;
+            --raz-neon: #ff2a4b;
+            --raz-gold: #ffc800;
+            --raz-cyan: #00f2fe;
             --text-primary: #ffffff;
-            --text-secondary: #a0a0aa;
-            --border-industrial: #2c2c35;
+            --text-secondary: #9f9fb5;
+            --border-industrial: #252530;
         }
 
         body {
-            font-family: 'SF Pro Display', '-apple-system', 'Segoe UI', sans-serif;
-            background-color: var(--bg-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--raz-main);
             color: var(--text-primary);
             margin: 0;
             padding: 0;
             overflow-x: hidden;
         }
 
-        /* 📡 System Infrastructure Navigation */
+        /* 🌐 Top International Navbar Configuration */
         .system-nav {
-            background-color: var(--bg-surface);
+            background-color: var(--raz-panel);
             border-bottom: 2px solid var(--border-industrial);
-            padding: 20px 40px;
+            padding: 15px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .system-logo {
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--color-overrated);
+            letter-spacing: 1.5px;
+            color: var(--raz-neon);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .system-logo span {
@@ -53,249 +55,269 @@
             font-size: 1.1rem;
         }
 
-        .network-status {
-            font-size: 0.85rem;
-            background: rgba(255, 51, 75, 0.1);
-            color: var(--color-overrated);
+        /* 🌍 Global Controls Area (Language & Network Selector) */
+        .global-config-dock {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lang-selector, .region-select {
+            background-color: var(--raz-main);
+            border: 1px solid var(--border-industrial);
+            color: var(--text-primary);
             padding: 8px 16px;
             border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .lang-selector:focus, .region-select:focus {
+            border-color: var(--raz-cyan);
+        }
+
+        .server-status {
+            font-size: 0.8rem;
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--raz-cyan);
+            padding: 8px 14px;
+            border-radius: 4px;
             font-weight: 700;
-            border: 1px solid rgba(255, 51, 75, 0.3);
+            border: 1px solid rgba(0, 242, 254, 0.3);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
-        /* 📊 Main Layout Engine */
-        .app-layout {
-            max-width: 1400px;
-            margin: 50px auto;
+        /* 📦 Core App Layout Stream */
+        .app-framework {
+            max-width: 1440px;
+            margin: 40px auto;
             padding: 0 30px;
             display: grid;
-            grid-template-columns: 1fr 420px;
-            gap: 40px;
+            grid-template-columns: 1fr 400px;
+            gap: 35px;
         }
 
         @media (max-width: 1024px) {
-            .app-layout { grid-template-columns: 1fr; }
+            .app-framework { grid-template-columns: 1fr; }
         }
 
-        .main-content-stream h1 {
+        .matrix-header h1 {
             margin: 0;
-            font-size: 2.6rem;
+            font-size: 2.4rem;
             font-weight: 800;
-            letter-spacing: -1px;
+            letter-spacing: -0.5px;
         }
 
-        .main-content-stream p.subtitle {
+        .matrix-header p.description {
             color: var(--text-secondary);
-            font-size: 1.1rem;
-            margin: 10px 0 35px 0;
+            font-size: 1.05rem;
+            margin: 10px 0 30px 0;
             line-height: 1.5;
         }
 
-        /* 🎛️ Control Panel Filters */
-        .filter-dock {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 40px;
+        /* 🎛️ Advanced Control Panel Search System */
+        .control-deck {
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 15px;
+            margin-bottom: 35px;
         }
 
-        .search-field, .select-dropdown {
-            background-color: var(--bg-surface);
+        .search-input, .sector-dropdown {
+            background-color: var(--raz-panel);
             border: 1px solid var(--border-industrial);
             color: var(--text-primary);
-            padding: 16px 24px;
-            border-radius: 12px;
-            font-size: 1rem;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-size: 0.95rem;
             outline: none;
             width: 100%;
             transition: all 0.2s ease;
+            box-sizing: border-box;
         }
 
-        .select-dropdown { width: 260px; cursor: pointer; }
-        .search-field:focus, .select-dropdown:focus { 
-            border-color: var(--color-overrated);
-            box-shadow: 0 0 12px rgba(255, 51, 75, 0.15);
+        .search-input:focus, .sector-dropdown:focus { 
+            border-color: var(--raz-neon);
+            box-shadow: 0 0 10px rgba(255, 42, 75, 0.2);
         }
 
-        /* 🏭 The Franchise Assessment Grid */
+        /* 🎰 Enterprise Franchise Grid Structure */
         .franchise-matrix {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 25px;
         }
 
-        .assessment-card {
-            background-color: var(--bg-card);
-            border-radius: 18px;
+        .assessment-node {
+            background-color: var(--raz-card);
+            border-radius: 16px;
             border: 1px solid var(--border-industrial);
             overflow: hidden;
-            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             position: relative;
         }
 
-        .assessment-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--color-overrated);
+        .assessment-node:hover {
+            transform: translateY(-5px);
+            border-color: var(--raz-neon);
         }
 
-        .card-header-badge {
+        .status-badge {
             position: absolute;
             top: 15px;
             right: 15px;
-            background-color: var(--color-overrated);
-            color: #000;
-            font-size: 0.7rem;
+            background-color: var(--raz-neon);
+            color: #fff;
+            font-size: 0.65rem;
             font-weight: 900;
             padding: 4px 8px;
             border-radius: 4px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
-        .card-internal { padding: 25px; }
+        .node-internal { padding: 22px; }
         
-        .franchise-category {
-            font-size: 0.8rem;
+        .node-category {
+            font-size: 0.75rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--color-cyan);
-            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            color: var(--raz-cyan);
+            margin-bottom: 10px;
         }
 
-        .franchise-identity { margin: 0 0 12px 0; font-size: 1.6rem; font-weight: 700; }
-        .franchise-critique { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; margin-bottom: 25px; min-height: 70px; }
+        .node-identity { margin: 0 0 10px 0; font-size: 1.45rem; font-weight: 700; }
+        .node-critique { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.45; margin-bottom: 20px; min-height: 65px; }
 
-        .card-data-metrics {
+        .node-metrics {
             border-top: 1px solid var(--border-industrial);
-            padding-top: 20px;
+            padding-top: 15px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 8px;
+            margin-bottom: 15px;
         }
 
         .metric-row {
             display: flex;
             justify-content: space-between;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
         }
 
         .metric-row span { color: #fff; font-weight: 600; }
-        .metric-row span.negative { color: var(--color-overrated); }
+        .metric-row span.flagged { color: var(--raz-neon); }
 
-        .action-button {
+        .node-btn {
             background-color: transparent;
             color: var(--text-primary);
             border: 1px solid var(--border-industrial);
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             border-radius: 8px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
-        .action-button:hover { 
-            background-color: var(--color-overrated); 
-            color: #000;
-            border-color: var(--color-overrated);
+        .node-btn:hover { 
+            background-color: var(--raz-neon); 
+            color: #fff;
+            border-color: var(--raz-neon);
         }
 
-        /* 📊 Data Accumulation Terminal (The Basket) */
-        .data-terminal {
-            background-color: var(--bg-surface);
-            border-radius: 18px;
-            border: 2px solid var(--border-industrial);
-            padding: 30px;
+        /* 🛒 Global Metrics Terminal Sidebar */
+        .aggregator-terminal {
+            background-color: var(--raz-panel);
+            border-radius: 16px;
+            border: 1px solid var(--border-industrial);
+            padding: 25px;
             height: fit-content;
             position: sticky;
-            top: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            top: 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
         }
 
-        .terminal-title { margin: 0 0 25px 0; font-size: 1.4rem; font-weight: 800; border-bottom: 1px solid var(--border-industrial); padding-bottom: 15px; }
+        .terminal-title { margin: 0 0 20px 0; font-size: 1.3rem; font-weight: 800; border-bottom: 1px solid var(--border-industrial); padding-bottom: 12px; }
         
+        /* 👑 Exclusive Developer Block */
+        .dev-badge {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1), rgba(255, 42, 75, 0.1));
+            border: 1px solid var(--border-industrial);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .dev-badge strong { color: var(--raz-gold); }
+
         .terminal-stream {
-            min-height: 80px;
-            max-height: 280px;
+            min-height: 70px;
+            max-height: 250px;
             overflow-y: auto;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
-        .terminal-log-entry {
+        .stream-entry {
             display: flex;
             justify-content: space-between;
-            font-size: 0.9rem;
-            margin-bottom: 14px;
-            padding-bottom: 14px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
             border-bottom: 1px solid var(--border-industrial);
         }
 
-        .terminal-empty { color: var(--text-secondary); text-align: center; padding: 30px 0; font-size: 0.9rem; font-style: italic; }
+        .stream-empty { color: var(--text-secondary); text-align: center; padding: 25px 0; font-size: 0.85rem; font-style: italic; }
 
-        .terminal-calculations {
+        .terminal-calcs {
             border-top: 1px solid var(--border-industrial);
-            padding-top: 20px;
-            margin-bottom: 25px;
+            padding-top: 15px;
+            margin-bottom: 20px;
         }
 
-        .calc-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.95rem; color: var(--text-secondary); }
-        .calc-row.final-tally { font-size: 1.3rem; font-weight: 800; margin-top: 15px; color: var(--color-overrated); border-top: 1px dashed var(--border-industrial); padding-top: 15px; }
+        .calc-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-secondary); }
+        .calc-item.grand-total { font-size: 1.25rem; font-weight: 800; margin-top: 12px; color: var(--raz-neon); border-top: 1px dashed var(--border-industrial); padding-top: 12px; }
 
-        .execute-trigger {
-            background: linear-gradient(135deg, var(--color-overrated), #b81d24);
+        .compile-trigger {
+            background: linear-gradient(135deg, var(--raz-neon), #c21831);
             color: #ffffff;
             border: none;
             width: 100%;
-            padding: 16px;
-            border-radius: 10px;
-            font-size: 1.05rem;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
             font-weight: 800;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 4px 15px rgba(255, 51, 75, 0.3);
+            transition: all 0.2s ease;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
-        .execute-trigger:hover { 
-            transform: translateY(-2px); 
-            box-shadow: 0 6px 20px rgba(255, 51, 75, 0.5);
+        .compile-trigger:hover { 
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(255, 42, 75, 0.4);
         }
 
-        /* 🎆 Micro-Particle Confetti Generator */
-        .particle {
+        /* 🎆 Dynamic System Confetti Particles */
+        .raz-particle {
             position: fixed;
             width: 8px;
             height: 8px;
             top: -10px;
             z-index: 9999;
-            border-radius: 2px;
-            animation: particle-fall linear forwards;
+            border-radius: 1px;
+            animation: fall-down linear forwards;
         }
-        @keyframes particle-fall { to { transform: translateY(105vh) rotate(720deg); } }
+        @keyframes fall-down { to { transform: translateY(105vh) rotate(540deg); } }
     </style>
 </head>
 <body>
 
-    <!-- 📡 Top Enterprise Navigation -->
-    <nav class="system-nav">
-        <div class="system-logo">CritiqueGlobal™ <span>// Franchise Analysis</span></div>
-        <div class="network-status">● Core Metrics Evaluation Engine Active</div>
-    </nav>
-
-    <div class="app-layout">
-        <!-- Left Column: Franchise Assessment System -->
-        <main class="main-content-stream">
-            <header>
-                <h1>Global Franchise Hype & Valuation Critique Node</h1>
-                <p class="subtitle">Systematically calculating commercial infrastructure metrics, pricing disparities, and absolute overvaluation indices for globally recognized commercial food entities.</p>
-            </header>
-
-            <div class="filter-dock">
-                
-                <select id="genreFilter" class="select-dropdown" onchange="executeMatrixFilter()">
